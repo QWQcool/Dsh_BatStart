@@ -19,8 +19,9 @@ const path = require("path");
 const { registryUrl, viewVersionFrom, viewDistTag, npmInstall, REPO } = require("./npm-registry.cjs");
 
 const PKG = "@deepseek-ai/dsh";
-// `latest` can lag behind the line the desktop client ships (0.2.0-rc.2 vs
-// 0.2.1-rc.2). Set DSH_CHANNEL=next (or alpha) to follow that tag instead.
+// `latest` has lagged behind the desktop client line before (0.2.1-rc.5 vs
+// 0.2.2-rc.3). They match at 0.2.2-rc.5 today; DSH_CHANNEL=next/alpha can be
+// used to follow another dist-tag when they diverge again.
 const CHANNEL = String(process.env.DSH_CHANNEL || "latest").trim() || "latest";
 const DSH_DIR = path.join(REPO, "node_modules", "@deepseek-ai", "dsh");
 const DSH_BIN = path.join(DSH_DIR, "lib", "bin.js");
